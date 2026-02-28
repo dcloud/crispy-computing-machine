@@ -1,0 +1,24 @@
+{
+  "name": "crispy-computing-machine",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "version": "1.0.0",
+  "description": "Event Explorer PRD",
+  "homepage": "https://github.com/dcloud/crispy-computing-machine#readme",
+  "bugs": {
+    "url": "https://github.com/dcloud/crispy-computing-machine/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dcloud/crispy-computing-machine.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

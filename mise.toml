@@ -1,0 +1,17 @@
+[tools]
+node = "25.7.0"
+"npm:@angular/cli" = "latest"
+"npm:@nestjs/cli" = "latest"
+
+[tasks.watch]
+alias = "default"
+description = "Run development servers"
+run = [
+  { tasks = ["server", "web"]}
+]
+
+[tasks.web]
+run = "npm run --workspace=web start"
+
+[tasks.server]
+run = "npm run --workspace=server start:dev"
