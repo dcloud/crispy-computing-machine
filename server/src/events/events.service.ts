@@ -21,15 +21,18 @@ export class EventsService implements OnModuleInit {
       readFile(join(dataDir, 'live-stats.json'), 'utf-8'),
     ]);
 
-    const events: Event[] = JSON.parse(eventsRaw);
-    const liveStats: LiveStats[] = JSON.parse(statsRaw);
+    const events: Event[] = JSON.parse(eventsRaw) as Event[];
+    const liveStats: LiveStats[] = JSON.parse(statsRaw) as LiveStats[];
 
     const statsMap = new Map<string, LiveStats>(
       liveStats.map((s) => [s.eventId, s]),
     );
 
+    const sportsSet = new Set<string>();
+
     this.events = events.map((event) => {
-      const raw = statsMap.get(event.id);
+      sportsSet.add(event.sport);
+      const raw = event.status === 'live' ? statsMap.get(event.id) : undefined;
       const stats: EventStats | null = raw
         ? {
             viewerCount: raw.viewerCount,
@@ -41,7 +44,7 @@ export class EventsService implements OnModuleInit {
       return { ...event, stats };
     });
 
-    this.sports = [...new Set(this.events.map((e) => e.sport))].sort();
+    this.sports = [...sportsSet].sort();
   }
 
   getSports(): string[] {
