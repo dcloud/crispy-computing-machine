@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(fd . /Users/dcloud/code/flosports/crispy-computing-machine --max-depth 4 --type f)"
+      "Bash(fd . /Users/dcloud/code/flosports/crispy-computing-machine --max-depth 4 --type f)",
+      "Bash(npm run --workspace=server build)"
     ]
   }
 }
