@@ -1,0 +1,16 @@
+<div class="filter-bar">
+  <app-toggle
+    label="Live"
+    (toggled)="onLiveToggle($event)"
+  />
+  <app-sport-dropdown
+    [options]="sports()"
+    placeholder="Select a sport"
+    (selected)="onSportSelect($event)"
+  />
+  <app-search-input
+    placeholder="Search events..."
+    label="Search events by title"
+    (searchChanged)="onTitleSearch($event)"
+  />
+</div>

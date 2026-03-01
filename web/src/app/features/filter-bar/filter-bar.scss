@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  flex-wrap: wrap;
+
+  app-search-input {
+    flex: 1;
+    min-width: 12rem;
+  }
+}

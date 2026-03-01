@@ -1,0 +1,58 @@
+<div class="dropdown">
+  <button
+    type="button"
+    class="dropdown__trigger"
+    [class.dropdown__trigger--active]="selectedValue()"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggleOpen()"
+  >
+    <span class="dropdown__value">{{ selectedValue() || placeholder() }}</span>
+    <svg class="dropdown__chevron" [class.dropdown__chevron--open]="isOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" width="16" height="16">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div class="dropdown__panel">
+      <div class="dropdown__search">
+        <input
+          #searchInput
+          type="search"
+          class="dropdown__search-input"
+          placeholder="Search sports..."
+          aria-label="Search sports"
+          [value]="search()"
+          (input)="onSearchInput($event)"
+          (keydown)="onSearchKeydown($event)"
+        />
+      </div>
+      <ul
+        class="dropdown__list"
+        role="listbox"
+        aria-label="Sports"
+      >
+        @for (option of filteredOptions(); track option; let i = $index) {
+          <li
+            role="option"
+            class="dropdown__option"
+            [class.dropdown__option--selected]="selectedValue() === option"
+            [class.dropdown__option--active]="activeIndex() === i"
+            [attr.aria-selected]="selectedValue() === option"
+            [id]="'sport-option-' + i"
+            (click)="selectOption(option)"
+          >
+            <span>{{ option }}</span>
+            @if (selectedValue() === option) {
+              <svg class="dropdown__check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" width="16" height="16">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/>
+              </svg>
+            }
+          </li>
+        } @empty {
+          <li class="dropdown__empty">No sports found</li>
+        }
+      </ul>
+    </div>
+  }
+</div>
