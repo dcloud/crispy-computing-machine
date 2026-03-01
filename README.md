@@ -21,3 +21,4 @@ I have thoughts and feelings about server-side rendering that I'll put aside giv
   - The live-stats service endpoint provides only "current" stats; we aren't interested in stats over time
 - App does not need to maintain record of changes to data over time. App is only concerned with "current" data.
 - Don't need to support changes to source data (at this time)
+- An in-memory data model for the "events" could have a metadata field listing the sports, and a separate API endpoint for `/sports` would be redundant.
