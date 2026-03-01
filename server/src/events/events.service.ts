@@ -55,6 +55,29 @@ export class EventsService implements OnModuleInit {
     return this.events;
   }
 
+  findEvents(query: {
+    status?: string;
+    sport?: string;
+    title?: string;
+  }): MergedEvent[] {
+    let results = this.events;
+
+    if (query.status) {
+      results = results.filter((e) => e.status === query.status);
+    }
+    // TODO: Consider Fuzzy matching. Would be easyish in a DB
+    if (query.sport) {
+      const sport = query.sport.toLowerCase();
+      results = results.filter((e) => e.sport.toLowerCase() === sport);
+    }
+    if (query.title) {
+      const title = query.title.toLowerCase();
+      results = results.filter((e) => e.title.toLowerCase().includes(title));
+    }
+
+    return results;
+  }
+
   getEventById(id: string): MergedEvent | undefined {
     return this.events.find((e) => e.id === id);
   }
