@@ -51,8 +51,9 @@ For the limited scope of this proof-of-concept, I decided not to use a database 
 
 ## Trade-offs
 
-- I'm not going to spend time on CSS/SCSS.
+- I'm not going to spend time on CSS/SCSS. I let Claude generate the styles, and didn't fix the a11y color contrast issues.
 - I'm not going to look into optimizing data loading. In the real world, I'd expect we'd need to reload the live-stats frequently, maybe multiple times per second. Since I'm not pulling data from an actual stats service, I decided that is outside of the scope/time.
+- Multiple Claude sessions can do a lot, but means I _should_ spend more time reviewing code. However, time is a factor. For a proof-of-concept, maybe its not as critical, but I wouldn't deploy this without more code review.
 
 ## AI tools: Claude Code
 
@@ -62,4 +63,4 @@ I realized that I might be better of running multiple Claude Code sessions, one 
 
 AI tools should be treated with caution, and one of the ways to work with AI in code is to commit more frequently. That can conflict with the principle of committing only working code, but we need assurances for when AI agents go wild more than a clean commit history.
 
-My overall approach is to have a plan or work with Claude to come up with one, then have it generate features that we review and verify.
+My overall approach was to have a plan or work with Claude to come up with one, then have it generate features that we review and verify. When trying to use multiple sessions to move quickly, it is tempting to YOLO this, and that's a dangerous feeling.
