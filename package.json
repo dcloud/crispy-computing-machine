@@ -17,8 +17,11 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
   "scripts": {
+    "serve": "concurrently -n server,web -c blue,yellow \"npm run --workspace=server start:dev\" \"npm run --workspace=web start\"",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

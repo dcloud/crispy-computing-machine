@@ -2,6 +2,8 @@
 
 Event Explorer PRD
 
+To run: `npm run serve`. Or, if you use mise, you can also `mise run`.
+
 ## Notes
 
 ### Initial thoughts
@@ -11,6 +13,12 @@ To DB or not DB? If my assumptions are correct, a database might be unnecessary 
 In the long term we'd want to consider how events scale, how frequently the data changes, etc. The statistics likely would be updated frequently, so any processing/ingestion would be frequent in a real world scenario.
 
 I have thoughts and feelings about server-side rendering that I'll put aside given the technical expectations of this project.
+
+### Parting Thoughts
+
+I ended up handing off a lot to Claude than I have before, because it can get more done than I could hope to. I'd definitely spend more time reviewing what its written, but for a time-limited proof-of-concept, I got more done with AI than without. It feels like cheating, but I'd like to know what you think! Maybe we could talk about <https://builtin.com/articles/reimagining-coding-interview>
+
+Also, I'd spend more time looking at accessibility, as Claude seems to be making poor a11y choices (and not just poor color contrast, but that is all over the place). I'm not convinced that a `<button role="switch">` is truly accessible, as I've learned that what WCAG and other a11y features don't always pass muster in the real world.
 
 ## Assumptions
 
@@ -39,6 +47,7 @@ Claude made the changes and told me:
 
 ## Backend decisions
 
+For the limited scope of this proof-of-concept, I decided not to use a database or caching mechanism. The data exists in memory, and is recreated every time the server starts. Longer term, I'd want to be able to regenerate/modify this data when stats or events change (e.g. goes live or ends live). For example, a PostgreSQL database with some event triggers could possible handle ingestion/transformation/storage of new data.
 
 ## Trade-offs
 
@@ -47,7 +56,9 @@ Claude made the changes and told me:
 
 ## AI tools: Claude Code
 
-I'm using Claude Code in the [Zed](https://zed.dev) IDE. There are some rough edges, so what Claude wanted to create as _commands_ didn't work in Zed, so my `CLAUDE.md` contains a version of that. After I read over the product requirements doc, I had Claude read it as well, then it generated the `CLAUDE.md` file (and we iterated on it when it created the commands).
+I was using Claude Code in the [Zed](https://zed.dev) IDE. There are some rough edges, so what Claude wanted to create as _commands_ didn't work in Zed, so my `CLAUDE.md` contains a version of that. After I read over the product requirements doc, I had Claude read it as well, then it generated the `CLAUDE.md` file (and we iterated on it when it created the commands).
+
+I realized that I might be better of running multiple Claude Code sessions, one for server work, another for frontend work. Now I'm really in the prompt and monitor mode. I hope this helps me get farther along in implementation before I run out of time.
 
 AI tools should be treated with caution, and one of the ways to work with AI in code is to commit more frequently. That can conflict with the principle of committing only working code, but we need assurances for when AI agents go wild more than a clean commit history.
 
